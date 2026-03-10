@@ -1,8 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ShoppingCart, Heart, Smartphone, Moon, Sun, User, Plus, Rocket, Star, Menu, X, HelpCircle, Info, ExternalLink, BookOpen, MessageCircle, Mail, MapPin, Instagram } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { ShoppingCart, Heart, Moon, Sun, User, Plus, Rocket, Star, Menu, X, Info, MessageCircle, Instagram, Mail, MapPin } from 'lucide-react';
 import { useCart } from '../../contexts/CartContext';
-import imgRomance from '/categoria-romance.avif';
-import imgAutoajuda from '/categoria-autoajuda.jpg';
 
 // CONSTANTE CATEGORIES
 const CATEGORIES = [
@@ -10,7 +8,7 @@ const CATEGORIES = [
   {name: 'Suspense',image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=500'},
   {name: 'Evangélico',image: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=500'},
   {name: 'Autoajuda',image: '/categoria-autoajuda.jpg'},
-  {name: 'Ficção Científica',image: 'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=500'},
+  {name: 'Ficção Científica',image: '/categoria-ficcao.png'},
   {name: 'Fantasia',image: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=500'},
 ];
 
@@ -86,17 +84,19 @@ export default function HomePage({
               <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={`p-2 rounded-full transition ${darkMode ? 'hover:bg-[#3d3557]' : 'hover:bg-gray-100'}`}>
                 {isMenuOpen ? <X size={24} className="text-pink-500" /> : <Menu size={24} className="text-purple-600" />}
               </button>
-              {isMenuOpen && (
-                <div className={`absolute right-0 mt-3 w-56 rounded-2xl shadow-2xl border z-[60] overflow-hidden ${darkMode ? 'bg-[#2a2740] border-[#3d3557]' : 'bg-white border-gray-100'}`}>
-                  <div className="p-2 space-y-1">
-                    <button onClick={() => { onGoToAbout(); setIsMenuOpen(false); }} className={`w-full flex items-center gap-3 p-3 rounded-xl text-sm font-medium transition ${darkMode ? 'hover:bg-[#3d3557]' : 'hover:bg-purple-50 text-gray-700'}`}>
-                      <Info size={18} className="text-pink-500" /> Sobre Nós
-                    </button>
-                    <button onClick={() => { onGoToLogin(); setIsMenuOpen(false); }} className={`w-full flex items-center gap-3 p-3 rounded-xl text-sm font-medium transition ${darkMode ? 'hover:bg-[#3d3557]' : 'hover:bg-purple-50 text-gray-700'}`}>
-                      <User size={18} className="text-purple-600" /> Painel Admin
-                    </button>
-                  </div>
-                </div>
+               {isMenuOpen && (
+           <div className={`absolute right-0 mt-3 w-64 rounded-2xl shadow-2xl border z-[60] overflow-hidden ${darkMode ? 'bg-[#2a2740] border-[#3d3557]' : 'bg-white border-gray-100'}`}>
+           <div className="p-2 space-y-1">
+      {/* BOTÃO SOBRE NÓS */}
+              <button onClick={() => { onGoToAbout(); setIsMenuOpen(false); }} className={`w-full flex items-center gap-3 p-3 rounded-xl text-sm font-medium transition ${darkMode ? 'hover:bg-[#3d3557]' : 'hover:bg-purple-50 text-gray-700'}`}>
+             <Info size={18} className="text-pink-500" /> Sobre Nós
+              </button>
+      {/* BOTÃO ENTRAR / CADASTRAR */}
+              <button onClick={() => { onGoToLogin(); setIsMenuOpen(false); }} className={`w-full flex items-center gap-3 p-3 rounded-xl text-sm font-medium transition ${darkMode ? 'hover:bg-[#3d3557]' : 'hover:bg-purple-50 text-gray-700'}`}>
+             <User size={18} className="text-purple-600" /> Entrar / Cadastrar
+              </button>
+            </div>
+            </div>
               )}
             </div>
             <button onClick={onGoToFavorites} className="relative p-2"><Heart size={22} className={validFavoritesCount > 0 ? "text-pink-500 fill-current" : "text-gray-400"} />{validFavoritesCount > 0 && <span className="absolute -top-1 -right-1 bg-gradient-to-t from-pink-600 to-pink-400 text-white text-[10px] rounded-full h-4 w-4 flex items-center justify-center font-bold">{validFavoritesCount}</span>}</button>

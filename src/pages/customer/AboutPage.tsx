@@ -1,5 +1,4 @@
-import React from 'react';
-import { BookOpen, Heart, Award, Truck, ArrowLeft, Instagram, Facebook, Smartphone, Mail, MapPin } from 'lucide-react';
+import { BookOpen, Heart, Award, ArrowLeft, Instagram, Facebook, Smartphone, Mail, MapPin } from 'lucide-react';
 
 export default function AboutPage({ onBack, darkMode }: any) {
   const imgLogo = "/logo.jpg"; 

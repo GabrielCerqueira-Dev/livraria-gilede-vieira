@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { useCart } from '../../contexts/CartContext';
 
