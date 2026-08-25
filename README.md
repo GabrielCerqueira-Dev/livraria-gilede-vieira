@@ -1,73 +1,52 @@
-# React + TypeScript + Vite
+# Livraria Gilede Vieira
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site institucional para a Livraria Gilede Vieira, uma livraria física em São Paulo, feito para apresentar a loja e seu catálogo (bíblias, livros, filmes, discos, brinquedos e presentes) de forma simples e acessível online.
 
-Currently, two official plugins are available:
+## Sobre
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Este projeto foi desenvolvido para dar presença digital à Livraria Gilede Vieira, um negócio real que vende bíblias, livros, filmes, músicas, HQs, revistas, brinquedos e presentes em São Paulo. A ideia foi criar um site rápido e responsivo que apresente a loja, seus produtos e formas de contato, servindo tanto como vitrine para os clientes quanto como projeto de portfólio para demonstrar habilidades em React e TypeScript.
 
-## React Compiler
+## Demonstração
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<!-- Cole aqui um print de tela ou GIF do projeto funcionando. Isso é o que mais chama atenção de recrutadores navegando rápido. -->
 
-## Expanding the ESLint configuration
+Deploy: [livraria-gilede-vieira.vercel.app](https://livraria-gilede-vieira.vercel.app)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tecnologias utilizadas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Vite
+- ESLint
+- Vercel (deploy)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Como rodar o projeto
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# clonar o repositório
+git clone https://github.com/GabrielCerqueira-Dev/livraria-gilede-vieira.git
+
+# entrar na pasta do projeto
+cd livraria-gilede-vieira
+
+# instalar dependências
+npm install
+
+# rodar o projeto
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Funcionalidades
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- [ ] Página inicial com apresentação da livraria
+- [ ] Exibição do catálogo de produtos (livros, filmes, músicas, etc.)
+- [ ] Layout responsivo para desktop e mobile
+- [ ] Seção de contato / localização da loja
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## O que aprendi / desafios
+
+Um dos principais desafios do projeto foi estruturar os componentes em React com TypeScript de forma organizada e reutilizável, garantindo tipagem segura para os dados exibidos (produtos, categorias, etc.) e um layout consistente em diferentes tamanhos de tela. Isso reforçou boas práticas de componentização e me deu mais confiança para lidar com tipagem estática em projetos front-end reais.
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT.
